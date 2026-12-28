@@ -1,0 +1,10 @@
+# Installed by npm
+node_modules/
+
+# Yours, not the project's: the phone link's private key, your saved monitor
+# settings and the colour profiles made for your screens. Never share these.
+.data/
+profiles/
+
+# Personal tool settings
+.claude/

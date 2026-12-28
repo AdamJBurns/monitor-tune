@@ -1,0 +1,58 @@
+/* Copyright 2026 Burns. SPDX-License-Identifier: Apache-2.0 */
+:root { --ink: #ededed; --soft: #a8a8a8; --panel: #1b1b1b; --line: #363636; --warn: #fbb315; --red: #eb6263; --green: #0aac23; --blue: #338ced; --brightness: #d9d9d9; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; background: #101010; }
+body { margin: 0; overscroll-behavior: none; color: var(--ink); font: 17px/1.4 system-ui, -apple-system, sans-serif; }
+
+/* The picture and the instructions never overlap: beside each other sideways, stacked upright. */
+#app { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); overflow: hidden; }
+#view { position: relative; min-height: 0; min-width: 0; }
+video, #areas { position: absolute; inset: 0; width: 100%; height: 100%; }
+video { object-fit: contain; }
+#app[data-state='start'] #view, #app[data-state='error'] #view { display: none; }
+
+#areas polygon { fill: none; stroke-linejoin: round; }
+#areas .edge { stroke: #000; stroke-width: 5; }
+#areas .area { stroke: #fff; stroke-width: 2.5; }
+#areas .corner { fill: #fff; stroke: #000; stroke-width: 1.5; }
+#app[data-pose='fix'] #areas .area { stroke: var(--warn); }
+
+#card { box-sizing: border-box; min-height: 200px; max-height: 62dvh; margin: 12px; padding: 18px 20px; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: var(--panel); }
+#app[data-pose='fix'] #card { box-shadow: 0 0 0 3px var(--warn); }
+#app[data-state='start'], #app[data-state='error'] { grid-template: minmax(0, 1fr) / minmax(0, 420px); justify-content: center; align-items: center; }
+#app[data-state='start'] #card, #app[data-state='error'] #card { min-height: 0; }
+h1 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 6px 0 0; color: var(--soft); text-wrap: pretty; }
+#path { margin: 0 0 4px; }
+#did { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bar { height: 10px; margin-top: 16px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--ink); transform-origin: left; transition: transform 300ms ease-out; }
+.meters, .list { display: grid; gap: 8px; margin-top: 14px; }
+.meters div { display: grid; grid-template-columns: 86px minmax(0, 1fr) 74px; gap: 10px; align-items: center; }
+.meters b, .list b { font-weight: 600; }
+.meters span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.scale { position: relative; height: 22px; border-radius: 5px; background: linear-gradient(90deg, transparent calc(50% - 8px), #515151 calc(50% - 8px) calc(50% + 8px), transparent calc(50% + 8px)), #2b2b2b; container-type: inline-size; }
+.scale i { position: absolute; top: 3px; bottom: 3px; left: calc(50% - 3px); width: 6px; border-radius: 3px; background: var(--c); transform: translateX(calc(var(--at) * 46cqw)); transition: transform 200ms ease-out; }
+.list { gap: 0; }
+.list div { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; padding: 5px 0; border-top: 1px solid var(--line); }
+.list span { color: var(--soft); }
+.list span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+button { display: block; width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 12px; background: var(--ink); color: #101010; font: inherit; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 120ms ease-out, background-color 120ms; }
+button:active { transform: scale(0.98); background: #cfcfcf; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#app[data-state='live'] button { display: none; }
+
+@media (orientation: landscape) {
+  #app[data-state='live'] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(280px, 40vw, 400px); }
+  #card { max-height: none; min-height: 0; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #card { margin: 8px; padding: 12px 14px; }
+  h1 { font-size: 20px; }
+  body { font-size: 15px; }
+  .meters, .bar { margin-top: 10px; }
+  .list { margin-top: 8px; }
+  .list div { padding: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } button:active { transform: none; } }

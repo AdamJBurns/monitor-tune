@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Copyright 2026 Burns. SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Reference screen · Monitor Tune</title>
+<style>
+  html, body { margin: 0; height: 100dvh; background: #fff; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #tips { position: fixed; left: 50%; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(440px, calc(100vw - 32px)); box-sizing: border-box; padding: 20px 22px; border-radius: 14px; background: #1b1b1b; color: #ededed; font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  #tips[hidden] { display: none; }
+  h1 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+  ul { margin: 10px 0 0; padding-left: 18px; }
+  button { margin-top: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: #ededed; color: #151515; font: inherit; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  button:active { background: #cfcfcf; }
+  button:focus-visible { outline: 2px solid #ededed; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<section id="tips">
+  <h1>This is the reference screen</h1>
+  Your monitor will be matched to this white, so make it as neutral as you can.
+  <ul id="list">
+    <li>Turn off True Tone and Night Shift</li>
+    <li>Set the brightness you like working at</li>
+    <li>Stand it next to the monitor, facing the same way</li>
+  </ul>
+  <button id="go">Go full screen</button>
+</section>
+<script type="module" src="ref.js"></script>
+</body>
+</html>

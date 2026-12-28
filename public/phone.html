@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Copyright 2026 Burns. SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="color-scheme" content="dark">
+<title>Camera · Monitor Tune</title>
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<main id="app" data-state="start">
+  <div id="view"><video id="video" playsinline muted autoplay></video><svg id="areas" aria-hidden="true"></svg></div>
+  <section id="card" aria-live="polite">
+    <p id="path" hidden></p>
+    <h1 id="title">Use this phone as the sensor</h1>
+    <p id="text">The picture stays on your phone. Only colour readings go to your PC.</p>
+    <p id="did" hidden></p>
+    <div id="live"></div>
+    <button id="start">Start camera</button>
+  </section>
+</main>
+<script type="module" src="phone.js"></script>
+</body>
+</html>
